@@ -42,6 +42,18 @@ const schema = {
     </div>
   </section>
 
+  <section class="exchanges-bar">
+    <div class="container exchanges-inner">
+      <span class="exchanges-label">Работает с ведущими биржами по API:</span>
+      <div class="exchanges-list">
+        <span>Bybit</span>
+        <span>OKX</span>
+        <span>Bitget</span>
+        <span>Binance</span>
+      </div>
+    </div>
+  </section>
+
   <section id="how-it-works" class="features">
     <div class="container">
       <div class="grid-3">
@@ -56,6 +68,29 @@ const schema = {
         <div class="card">
           <h3>3. Партнёрка до 70%</h3>
           <p>$25 с каждой продажи лицензии, 10% от торгового оборота команды и бонусный пул «Быстрый старт».</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="steps-section">
+    <div class="container">
+      <h2 style="text-align:center; color:#0f172a; font-size:1.55rem; margin-bottom:24px;">Как это работает за 3 шага</h2>
+      <div class="grid-3">
+        <div class="card">
+          <span class="step-num">Шаг 1</span>
+          <h3>Подключите биржу по API</h3>
+          <p>Создайте API-ключ на Bybit, OKX, Bitget или Binance только с правами на чтение и спотовую торговлю — без вывода средств.</p>
+        </div>
+        <div class="card">
+          <span class="step-num">Шаг 2</span>
+          <h3>Выберите стратегию</h3>
+          <p>Активируйте проверенную стратегию <strong>UA Ukraine Community</strong> на Bybit или любую из 20+ готовых стратегий.</p>
+        </div>
+        <div class="card">
+          <span class="step-num">Шаг 3</span>
+          <h3>Отслеживайте результат 24/7</h3>
+          <p>Бот автоматически выставляет спотовые ордера и фиксирует сделки, а вы видите статистику в торговом календаре.</p>
         </div>
       </div>
     </div>
@@ -142,6 +177,48 @@ const schema = {
     box-shadow: 0 20px 45px rgba(15, 23, 42, 0.12);
     display: block;
     object-fit: cover;
+  }
+
+  .exchanges-bar {
+    border-bottom: 1px solid var(--border);
+    background: #ffffff;
+    padding: 18px 0;
+  }
+
+  .exchanges-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .exchanges-label {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .exchanges-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    font-weight: 700;
+    color: #0f172a;
+    letter-spacing: 0.02em;
+  }
+
+  .steps-section {
+    padding: 28px 0 8px;
+  }
+
+  .step-num {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
   }
 
   .features {
