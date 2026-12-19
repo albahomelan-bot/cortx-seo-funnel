@@ -26,15 +26,15 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     )}
     <style is:global>
       :root {
-        --bg: #050814;
-        --bg-card: #0b1124;
-        --bg-card-hover: #101935;
-        --border: rgba(56, 189, 248, 0.18);
-        --text: #e2e8f0;
-        --text-muted: #94a3b8;
-        --accent: #00d2ff;
-        --accent-2: #2563eb;
-        --green: #10b981;
+        --bg: #ffffff;
+        --bg-soft: #f8fafc;
+        --bg-card: #ffffff;
+        --border: #e2e8f0;
+        --text: #1e293b;
+        --text-muted: #64748b;
+        --accent: #0f766e;
+        --accent-2: #0f172a;
+        --green: #15803d;
       }
 
       * {
@@ -50,7 +50,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
       body {
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-        background: radial-gradient(circle at 20% 0%, #0d1b3e 0%, var(--bg) 55%);
+        background: var(--bg);
         color: var(--text);
         line-height: 1.65;
         min-height: 100vh;
@@ -66,15 +66,15 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
       }
 
       .container {
-        max-width: 1040px;
+        max-width: 1060px;
         margin: 0 auto;
         padding: 0 20px;
       }
 
       header {
         border-bottom: 1px solid var(--border);
-        background: rgba(5, 8, 20, 0.85);
-        backdrop-filter: blur(12px);
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(10px);
         position: sticky;
         top: 0;
         z-index: 50;
@@ -84,15 +84,15 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
         display: flex;
         align-items: center;
         justify-content: space-between;
-        height: 68px;
+        height: 70px;
         gap: 16px;
       }
 
       .logo {
-        font-size: 1.3rem;
+        font-size: 1.25rem;
         font-weight: 800;
-        letter-spacing: 0.3px;
-        color: #fff;
+        letter-spacing: -0.02em;
+        color: #0f172a;
         display: inline-flex;
         align-items: center;
         gap: 10px;
@@ -103,41 +103,14 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
         width: 38px;
         height: 38px;
         border-radius: 50%;
-        border: 1px solid rgba(0, 210, 255, 0.45);
-        box-shadow: 0 0 12px rgba(0, 210, 255, 0.3);
+        border: 1px solid var(--border);
         object-fit: cover;
-      }
-
-      .logo span {
-        color: var(--accent);
-      }
-
-      .snowflakes {
-        position: fixed;
-        inset: 0;
-        pointer-events: none;
-        z-index: 1;
-        overflow: hidden;
-      }
-
-      .snowflake {
-        position: absolute;
-        top: -20px;
-        color: rgba(226, 232, 240, 0.35);
-        font-size: 14px;
-        animation: fall linear infinite;
-      }
-
-      @keyframes fall {
-        to {
-          transform: translateY(105vh) rotate(360deg);
-        }
       }
 
       .nav-links {
         display: flex;
         align-items: center;
-        gap: 24px;
+        gap: 28px;
         font-size: 0.95rem;
       }
 
@@ -147,7 +120,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
       }
 
       .nav-links a:hover {
-        color: #fff;
+        color: #0f172a;
         text-decoration: none;
       }
 
@@ -156,35 +129,34 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
         align-items: center;
         justify-content: center;
         gap: 8px;
-        padding: 11px 20px;
-        border-radius: 10px;
+        padding: 11px 22px;
+        border-radius: 999px;
         font-weight: 600;
-        font-size: 0.95rem;
+        font-size: 0.94rem;
         cursor: pointer;
         border: none;
-        transition: transform 0.15s ease, box-shadow 0.15s ease;
+        transition: background-color 0.15s ease, transform 0.15s ease;
         text-decoration: none !important;
       }
 
       .btn-primary {
-        background: linear-gradient(135deg, var(--accent), var(--accent-2));
-        color: #fff;
-        box-shadow: 0 4px 20px rgba(0, 210, 255, 0.25);
+        background: #0f172a;
+        color: #ffffff;
       }
 
       .btn-primary:hover {
+        background: #1e293b;
         transform: translateY(-1px);
-        box-shadow: 0 6px 26px rgba(0, 210, 255, 0.4);
       }
 
       .btn-outline {
-        background: transparent;
-        color: var(--accent);
+        background: #ffffff;
+        color: #0f172a;
         border: 1px solid var(--border);
       }
 
       .btn-outline:hover {
-        background: rgba(0, 210, 255, 0.08);
+        background: var(--bg-soft);
       }
 
       .card {
@@ -192,10 +164,12 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
         border: 1px solid var(--border);
         border-radius: 16px;
         padding: 24px;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
       }
 
       footer {
         border-top: 1px solid var(--border);
+        background: var(--bg-soft);
         margin-top: 80px;
         padding: 36px 0;
         color: var(--text-muted);
@@ -211,16 +185,16 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
       /* Article styling */
       .prose h1 {
-        font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+        font-size: clamp(1.85rem, 3.5vw, 2.5rem);
         line-height: 1.2;
         margin-bottom: 16px;
-        color: #fff;
+        color: #0f172a;
       }
 
       .prose h2 {
         font-size: 1.45rem;
         margin: 36px 0 14px;
-        color: #fff;
+        color: #0f172a;
       }
 
       .prose h3 {
@@ -246,7 +220,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
         width: 100%;
         border-collapse: collapse;
         margin: 24px 0;
-        background: var(--bg-card);
+        background: #ffffff;
         border-radius: 12px;
         overflow: hidden;
         border: 1px solid var(--border);
@@ -260,8 +234,8 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
       }
 
       .prose th {
-        background: rgba(37, 99, 235, 0.15);
-        color: #fff;
+        background: var(--bg-soft);
+        color: #0f172a;
         font-weight: 600;
       }
 
@@ -273,19 +247,11 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     </style>
   </head>
   <body>
-    <div class="snowflakes" aria-hidden="true">
-      <span class="snowflake" style="left:8%; animation-duration:12s; animation-delay:0s;">❄</span>
-      <span class="snowflake" style="left:22%; animation-duration:16s; animation-delay:3s;">❅</span>
-      <span class="snowflake" style="left:41%; animation-duration:14s; animation-delay:1s;">❄</span>
-      <span class="snowflake" style="left:63%; animation-duration:18s; animation-delay:4s;">❆</span>
-      <span class="snowflake" style="left:79%; animation-duration:13s; animation-delay:2s;">❄</span>
-      <span class="snowflake" style="left:92%; animation-duration:15s; animation-delay:5s;">❅</span>
-    </div>
     <header>
       <div class="container nav">
         <a href="/" class="logo">
-          <img src="/cortx-newyear-logo.jpg" alt="CortX New Year Logo" />
-          <span>Cort<strong style="color:#fff">X</strong></span>
+          <img src="/cortx-newyear-logo.jpg" alt="CortX Logo" />
+          <span>CortX</span>
         </a>
         <nav class="nav-links">
           <a href="/#calculator">Калькулятор</a>

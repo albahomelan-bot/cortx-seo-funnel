@@ -9,30 +9,35 @@ const schema = {
   "applicationCategory": "FinanceApplication",
   "operatingSystem": "Telegram",
   "description": "Платформа автоматизации спотовой криптоторговли через API бирж Bybit, OKX, Bitget и Binance. Средства остаются на вашем биржевом аккаунте.",
-  "url": "https://t.me/mycortxBot"
+  "url": "https://cortx.alba-automation.top"
 };
 ---
 
 <BaseLayout
-  title="CortX — Автоматическая спотовая криптоторговля по API | @mycortxBot"
-  description="Подключите Bybit, OKX, Bitget или Binance по API без прав на вывод средств. 20+ готовых стратегий спотовой торговли и партнёрская программа до 70%."
+  title="CortX — Автоматическая спотовая криптоторговля по API"
+  description="Подключите Bybit, OKX, Bitget или Binance по API без прав на вывод средств. 20+ готовых стратегий спотовой торговли, включая UA Ukraine Community."
   schema={schema}
 >
   <section class="hero">
-    <div class="container hero-inner">
-      <span class="pill">❄️ Новогодний сезон · Bybit · OKX · Bitget · Binance</span>
-      <h1>Автоматическая спотовая торговля <span>без передачи средств</span></h1>
-      <p class="hero-sub">
-        <strong>CortX</strong> подключается к вашей бирже по API-ключу только с правами на чтение и спотовую торговлю.
-        Деньги всегда остаются на вашем аккаунте, а 20+ готовых стратегий работают 24/7.
-      </p>
-      <div class="hero-actions">
-        <a href="https://t.me/shlyah_investora" target="_blank" rel="noopener" class="btn btn-primary">
-          Перейти в Telegram-канал
-        </a>
-        <a href="#calculator" class="btn btn-outline">
-          Рассчитать доход
-        </a>
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="pill">Bybit · OKX · Bitget · Binance</span>
+        <h1>Автоматическая спотовая торговля <span>без передачи средств</span></h1>
+        <p class="hero-sub">
+          <strong>CortX</strong> подключается к вашей бирже по API-ключу только с правами на чтение и спотовую торговлю.
+          Деньги всегда остаются на вашем аккаунте, а проверенные стратегии работают 24/7.
+        </p>
+        <div class="hero-actions">
+          <a href="https://t.me/shlyah_investora" target="_blank" rel="noopener" class="btn btn-primary">
+            Перейти в Telegram-канал
+          </a>
+          <a href="#calculator" class="btn btn-outline">
+            Рассчитать доход
+          </a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="/hero-editorial.jpg" alt="Рабочее место инвестора CortX" />
       </div>
     </div>
   </section>
@@ -46,7 +51,7 @@ const schema = {
         </div>
         <div class="card">
           <h3>2. 20+ стратегий (рекомендуем UA-комьюнити)</h3>
-          <p>В CortX доступно 20+ готовых алгоритмов, но мы особенно рекомендуем проверенные <strong>украинские комьюнити-стратегии</strong>.</p>
+          <p>В CortX доступно 20+ готовых алгоритмов, но мы особенно рекомендуем проверенную стратегию <strong>UA Ukraine Community</strong> на Bybit.</p>
         </div>
         <div class="card">
           <h3>3. Партнёрка до 70%</h3>
@@ -75,11 +80,6 @@ const schema = {
           <h3>Автоматическая спотовая торговля через API: как работает CortX и почему деньги остаются на бирже</h3>
           <p>Разбор механики подключения Bybit, OKX, Bitget и Binance, сравнение с доверительным управлением и ответы на частые вопросы.</p>
         </a>
-        <a href="/articles/cortx-partner-program/" class="card article-card">
-          <span class="tag">Партнёрская программа</span>
-          <h3>Как зарабатывать на продвижении криптобота CortX: разбор рангов и спотового оборота до 70%</h3>
-          <p>Таблица рангов от Партнёра до Легенды, расчёт дохода с лицензий ($25) и 10% от комиссий команды.</p>
-        </a>
       </div>
     </div>
   </section>
@@ -87,12 +87,16 @@ const schema = {
 
 <style>
   .hero {
-    padding: 72px 0 40px;
-    text-align: center;
+    padding: 56px 0 40px;
+    background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+    border-bottom: 1px solid var(--border);
   }
 
-  .hero-inner {
-    max-width: 780px;
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 40px;
+    align-items: center;
   }
 
   .pill {
@@ -100,18 +104,19 @@ const schema = {
     padding: 6px 14px;
     border-radius: 999px;
     border: 1px solid var(--border);
-    background: rgba(0, 210, 255, 0.08);
+    background: #ffffff;
     color: var(--accent);
-    font-size: 0.85rem;
+    font-size: 0.84rem;
     font-weight: 600;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
   }
 
   h1 {
-    font-size: clamp(2rem, 4.5vw, 3.1rem);
+    font-size: clamp(2rem, 4vw, 2.85rem);
     line-height: 1.15;
-    color: #fff;
+    color: #0f172a;
     margin-bottom: 18px;
+    letter-spacing: -0.02em;
   }
 
   h1 span {
@@ -119,20 +124,28 @@ const schema = {
   }
 
   .hero-sub {
-    font-size: 1.1rem;
+    font-size: 1.06rem;
     color: var(--text-muted);
     margin-bottom: 28px;
   }
 
   .hero-actions {
     display: flex;
-    justify-content: center;
     flex-wrap: wrap;
-    gap: 14px;
+    gap: 12px;
+  }
+
+  .hero-media img {
+    width: 100%;
+    height: auto;
+    border-radius: 20px;
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.12);
+    display: block;
+    object-fit: cover;
   }
 
   .features {
-    padding: 28px 0 12px;
+    padding: 40px 0 12px;
   }
 
   .grid-3 {
@@ -142,9 +155,9 @@ const schema = {
   }
 
   .grid-3 h3 {
-    color: #fff;
+    color: #0f172a;
     margin-bottom: 8px;
-    font-size: 1.1rem;
+    font-size: 1.08rem;
   }
 
   .grid-3 p {
@@ -164,7 +177,7 @@ const schema = {
   }
 
   .section-head h2 {
-    color: #fff;
+    color: #0f172a;
     font-size: 1.5rem;
   }
 
@@ -179,17 +192,18 @@ const schema = {
     flex-direction: column;
     gap: 10px;
     color: inherit;
-    transition: border-color 0.15s ease, transform 0.15s ease;
+    transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
   }
 
   .article-card:hover {
     border-color: var(--accent);
     transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
     text-decoration: none;
   }
 
   .article-card h3 {
-    color: #fff;
+    color: #0f172a;
     font-size: 1.15rem;
     line-height: 1.35;
   }
@@ -206,8 +220,8 @@ const schema = {
     text-transform: uppercase;
   }
 
-  @media (max-width: 780px) {
-    .grid-3, .grid-2 {
+  @media (max-width: 820px) {
+    .hero-grid, .grid-3, .grid-2 {
       grid-template-columns: 1fr;
     }
   }
