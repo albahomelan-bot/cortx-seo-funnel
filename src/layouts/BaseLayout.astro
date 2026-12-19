@@ -84,17 +84,49 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
       }
 
       .logo {
-        font-size: 1.25rem;
+        font-size: 1.3rem;
         font-weight: 800;
-        letter-spacing: 0.5px;
+        letter-spacing: 0.3px;
         color: #fff;
-        display: flex;
+        display: inline-flex;
         align-items: center;
-        gap: 8px;
+        gap: 10px;
+        text-decoration: none !important;
+      }
+
+      .logo img {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        border: 1px solid rgba(0, 210, 255, 0.45);
+        box-shadow: 0 0 12px rgba(0, 210, 255, 0.3);
+        object-fit: cover;
       }
 
       .logo span {
         color: var(--accent);
+      }
+
+      .snowflakes {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 1;
+        overflow: hidden;
+      }
+
+      .snowflake {
+        position: absolute;
+        top: -20px;
+        color: rgba(226, 232, 240, 0.35);
+        font-size: 14px;
+        animation: fall linear infinite;
+      }
+
+      @keyframes fall {
+        to {
+          transform: translateY(105vh) rotate(360deg);
+        }
       }
 
       .nav-links {
@@ -236,9 +268,20 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     </style>
   </head>
   <body>
+    <div class="snowflakes" aria-hidden="true">
+      <span class="snowflake" style="left:8%; animation-duration:12s; animation-delay:0s;">❄</span>
+      <span class="snowflake" style="left:22%; animation-duration:16s; animation-delay:3s;">❅</span>
+      <span class="snowflake" style="left:41%; animation-duration:14s; animation-delay:1s;">❄</span>
+      <span class="snowflake" style="left:63%; animation-duration:18s; animation-delay:4s;">❆</span>
+      <span class="snowflake" style="left:79%; animation-duration:13s; animation-delay:2s;">❄</span>
+      <span class="snowflake" style="left:92%; animation-duration:15s; animation-delay:5s;">❅</span>
+    </div>
     <header>
       <div class="container nav">
-        <a href="/" class="logo">Cort<span>X</span></a>
+        <a href="/" class="logo">
+          <img src="/cortx-newyear-logo.jpg" alt="CortX New Year Logo" />
+          <span>Cort<strong style="color:#fff">X</strong></span>
+        </a>
         <nav class="nav-links">
           <a href="/#calculator">Калькулятор</a>
           <a href="/articles/">Статьи (SEO/GEO)</a>
