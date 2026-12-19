@@ -1,0 +1,109 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Автоматическая спотовая торговля через API: как работает CortX и почему средства остаются на бирже",
+      "description": "Подробный разбор автоматической спотовой торговли через биржевой API в Telegram Mini App CortX (@mycortxBot)."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Может ли CortX вывести деньги с моей биржи?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Нет. При создании API-ключа на Bybit, OKX, Bitget или Binance выдаются только права на чтение и спотовую торговлю. Права на вывод средств отключены, а ключи хранятся в зашифрованном виде."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Какие биржи поддерживает CortX?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "CortX поддерживает четыре крупнейшие криптобиржи: Bybit, OKX, Bitget и Binance."
+          }
+        }
+      ]
+    }
+  ]
+};
+---
+
+<BaseLayout
+  title="Автоматическая спотовая торговля через API: как работает CortX"
+  description="Как подключить Bybit, OKX, Bitget или Binance к Telegram-боту CortX (@mycortxBot) по API без передачи средств. Сравнение подходов, безопасность и FAQ."
+  schema={schema}
+>
+  <article class="container prose" style="padding: 52px 0; max-width: 820px;">
+    <h1>Автоматическая спотовая торговля через API: как работает CortX</h1>
+    <p>
+      <strong>CortX (@mycortxBot)</strong> — это платформа автоматизации спотовой криптоторговли в формате Telegram Mini App.
+      В отличие от проектов с доверительным управлением, вы не переводите депозит третьим лицам: средства всегда находятся на вашем собственном аккаунте биржи.
+    </p>
+
+    <h2>Сравнение: CortX по API против доверительного управления</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Критерий</th>
+          <th>CortX (API-подключение)</th>
+          <th>Доверительное управление / фонды</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Где лежат деньги</td>
+          <td>На вашем аккаунте (Bybit, OKX, Bitget, Binance)</td>
+          <td>На счетах третьей стороны</td>
+        </tr>
+        <tr>
+          <td>Доступ к выводу средств</td>
+          <td>Отсутствует (только чтение и спот-торговля)</td>
+          <td>Полный контроль у управляющего</td>
+        </tr>
+        <tr>
+          <td>Рынок</td>
+          <td>Спотовый рынок (без ликвидаций с плечом)</td>
+          <td>Часто фьючерсы с высоким риском</td>
+        </tr>
+        <tr>
+          <td>Контроль и статистика</td>
+          <td>24/7 в Telegram: доход, календарь сделок, портфели</td>
+          <td>Отчёты по запросу</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Как подключить и запустить торговлю за 5 шагов</h2>
+    <ol>
+      <li><strong>Выберите биржу:</strong> Bybit, OKX, Bitget или Binance.</li>
+      <li><strong>Создайте API-ключ:</strong> включите только права на чтение и спотовую торговлю (без вывода средств).</li>
+      <li><strong>Подключите портфель в CortX:</strong> введите API Key и API Secret (при необходимости добавьте IP-адреса платформы в белый список).</li>
+      <li><strong>Выберите стратегию и монеты:</strong> доступно более 20 готовых стратегий (консервативный, сбалансированный или активный подход).</li>
+      <li><strong>Запустите торговлю:</strong> бот автоматически отслеживает рынок и выставляет спотовые ордера.</li>
+    </ol>
+
+    <h2>Частые вопросы (FAQ)</h2>
+    <h3>Может ли CortX вывести средства с биржи?</h3>
+    <p>Нет. Ключ не содержит прав на вывод средств, а сами API-ключи хранятся в зашифрованном хранилище.</p>
+
+    <h3>Можно ли использовать несколько стратегий одновременно?</h3>
+    <p>Да, в CortX можно создавать отдельные портфели под разные наборы монет и стратегии, а также разделять их по субаккаунтам биржи.</p>
+
+    <div class="card" style="margin-top: 36px; text-align: center;">
+      <h3 style="margin-top: 0; color: #fff;">Готовы протестировать спотовую автоматизацию?</h3>
+      <p style="color: var(--text-muted);">Рассчитайте доходность в калькуляторе или откройте мини-приложение напрямую в Telegram.</p>
+      <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:16px;">
+        <a href="https://t.me/mycortxBot?start=article_api" target="_blank" rel="noopener" class="btn btn-primary">
+          Открыть @mycortxBot
+        </a>
+        <a href="/#calculator" class="btn btn-outline">Калькулятор доходности</a>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

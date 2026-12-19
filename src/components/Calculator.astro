@@ -1,0 +1,337 @@
+<section id="calculator" class="calc-section">
+  <div class="container">
+    <div class="card calc-card">
+      <div class="calc-header">
+        <div>
+          <span class="badge">Интерактивный расчёт</span>
+          <h2>Калькулятор доходности CortX</h2>
+          <p class="muted">Оцените потенциальный пассивный доход от спотовой торговли и активный доход по партнёрской программе.</p>
+        </div>
+        <div class="tabs">
+          <button type="button" class="tab-btn active" data-tab="spot">Спотовый доход</button>
+          <button type="button" class="tab-btn" data-tab="partner">Партнёрская программа</button>
+        </div>
+      </div>
+
+      <!-- Спотовый доход -->
+      <div id="tab-spot" class="tab-panel active">
+        <div class="calc-grid">
+          <div class="controls">
+            <label>
+              <span>Депозит на бирже (USDT): <strong id="val-deposit">$1,000</strong></span>
+              <input type="range" id="in-deposit" min="100" max="50000" step="100" value="1000" />
+            </label>
+
+            <label>
+              <span>Торговая стратегия:</span>
+              <select id="in-strategy">
+                <option value="4">Консервативная (~4% / мес)</option>
+                <option value="8" selected>Сбалансированная (~8% / мес)</option>
+                <option value="14">Активная (~14% / мес)</option>
+              </select>
+            </label>
+
+            <label>
+              <span>Горизонт (месяцев): <strong id="val-months">6 мес.</strong></span>
+              <input type="range" id="in-months" min="1" max="24" step="1" value="6" />
+            </label>
+          </div>
+
+          <div class="result-box">
+            <div class="res-item">
+              <span class="res-label">Ориентировочный доход в месяц</span>
+              <strong class="res-val green" id="out-monthly">+$80</strong>
+            </div>
+            <div class="res-item">
+              <span class="res-label">Итоговый капитал за период</span>
+              <strong class="res-val" id="out-total">$1,587</strong>
+            </div>
+            <div class="res-note">
+              Средства остаются на вашем аккаунте Bybit, OKX, Bitget или Binance. Расчёт носит ознакомительный характер и зависит от рынка.
+            </div>
+            <a href="https://t.me/mycortxBot?start=calc_spot" target="_blank" rel="noopener" class="btn btn-primary full-width">
+              Запустить стратегию в @mycortxBot
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Партнёрский доход -->
+      <div id="tab-partner" class="tab-panel">
+        <div class="calc-grid">
+          <div class="controls">
+            <label>
+              <span>Личных продаж лицензий в месяц: <strong id="val-sales">5</strong></span>
+              <input type="range" id="in-sales" min="0" max="50" step="1" value="5" />
+            </label>
+
+            <label>
+              <span>Участников в вашей команде: <strong id="val-team">10</strong></span>
+              <input type="range" id="in-team" min="0" max="200" step="1" value="10" />
+            </label>
+
+            <label>
+              <span>Средний депозит участника (USDT): <strong id="val-team-dep">$1,000</strong></span>
+              <input type="range" id="in-team-dep" min="100" max="10000" step="100" value="1000" />
+            </label>
+          </div>
+
+          <div class="result-box">
+            <div class="res-item">
+              <span class="res-label">Доход с продаж лицензий ($25 × кол-во)</span>
+              <strong class="res-val" id="out-license">$125 / мес</strong>
+            </div>
+            <div class="res-item">
+              <span class="res-label">10% от комиссий торгового оборота команды</span>
+              <strong class="res-val green" id="out-turnover">+$160 / мес</strong>
+            </div>
+            <div class="res-item">
+              <span class="res-label">Суммарный потенциал</span>
+              <strong class="res-val" id="out-partner-total">$285 / мес</strong>
+            </div>
+            <a href="https://t.me/mycortxBot?start=calc_partner" target="_blank" rel="noopener" class="btn btn-primary full-width">
+              Активировать партнёрку в @mycortxBot
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .calc-section {
+    padding: 40px 0;
+  }
+
+  .calc-card {
+    background: linear-gradient(180deg, rgba(16, 25, 53, 0.9) 0%, var(--bg-card) 100%);
+  }
+
+  .calc-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    margin-bottom: 28px;
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    background: rgba(0, 210, 255, 0.12);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+
+  h2 {
+    font-size: 1.65rem;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+
+  .muted {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 8px;
+    background: rgba(5, 8, 20, 0.6);
+    padding: 5px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+
+  .tab-btn {
+    background: transparent;
+    color: var(--text-muted);
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+
+  .tab-btn.active {
+    background: var(--accent-2);
+    color: #fff;
+  }
+
+  .tab-panel {
+    display: none;
+  }
+
+  .tab-panel.active {
+    display: block;
+  }
+
+  .calc-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 28px;
+    align-items: stretch;
+  }
+
+  .controls {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .controls label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.95rem;
+  }
+
+  .controls input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+
+  .controls select {
+    background: #050814;
+    color: #fff;
+    border: 1px solid var(--border);
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+  }
+
+  .result-box {
+    background: rgba(5, 8, 20, 0.75);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .res-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .res-label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  .res-val {
+    font-size: 1.65rem;
+    color: #fff;
+  }
+
+  .res-val.green {
+    color: var(--green);
+  }
+
+  .res-note {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+
+  .full-width {
+    width: 100%;
+  }
+
+  @media (max-width: 780px) {
+    .calc-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const tabPanels = document.querySelectorAll('.tab-panel');
+
+  tabBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      tabBtns.forEach((b) => b.classList.remove('active'));
+      tabPanels.forEach((p) => p.classList.remove('active'));
+      btn.classList.add('active');
+      const target = btn.getAttribute('data-tab');
+      document.getElementById(`tab-${target}`)?.classList.add('active');
+    });
+  });
+
+  // Spot calculator
+  const inDeposit = document.getElementById('in-deposit') as HTMLInputElement;
+  const inStrategy = document.getElementById('in-strategy') as HTMLSelectElement;
+  const inMonths = document.getElementById('in-months') as HTMLInputElement;
+
+  const valDeposit = document.getElementById('val-deposit')!;
+  const valMonths = document.getElementById('val-months')!;
+  const outMonthly = document.getElementById('out-monthly')!;
+  const outTotal = document.getElementById('out-total')!;
+
+  function updateSpot() {
+    const dep = Number(inDeposit.value);
+    const rate = Number(inStrategy.value) / 100;
+    const months = Number(inMonths.value);
+
+    valDeposit.textContent = `$${dep.toLocaleString('en-US')}`;
+    valMonths.textContent = `${months} мес.`;
+
+    const monthly = Math.round(dep * rate);
+    const total = Math.round(dep * Math.pow(1 + rate, months));
+
+    outMonthly.textContent = `+$${monthly.toLocaleString('en-US')}`;
+    outTotal.textContent = `$${total.toLocaleString('en-US')}`;
+  }
+
+  inDeposit?.addEventListener('input', updateSpot);
+  inStrategy?.addEventListener('change', updateSpot);
+  inMonths?.addEventListener('input', updateSpot);
+
+  // Partner calculator
+  const inSales = document.getElementById('in-sales') as HTMLInputElement;
+  const inTeam = document.getElementById('in-team') as HTMLInputElement;
+  const inTeamDep = document.getElementById('in-team-dep') as HTMLInputElement;
+
+  const valSales = document.getElementById('val-sales')!;
+  const valTeam = document.getElementById('val-team')!;
+  const valTeamDep = document.getElementById('val-team-dep')!;
+  const outLicense = document.getElementById('out-license')!;
+  const outTurnover = document.getElementById('out-turnover')!;
+  const outPartnerTotal = document.getElementById('out-partner-total')!;
+
+  function updatePartner() {
+    const sales = Number(inSales.value);
+    const team = Number(inTeam.value);
+    const teamDep = Number(inTeamDep.value);
+
+    valSales.textContent = String(sales);
+    valTeam.textContent = String(team);
+    valTeamDep.textContent = `$${teamDep.toLocaleString('en-US')}`;
+
+    const licenseIncome = sales * 25;
+    // Оценка: ~1.6% от депозита в месяц уходит в комиссионный пул команды, 10% из него партнёру
+    const turnoverIncome = Math.round(team * teamDep * 0.016);
+    const total = licenseIncome + turnoverIncome;
+
+    outLicense.textContent = `$${licenseIncome.toLocaleString('en-US')} / мес`;
+    outTurnover.textContent = `+$${turnoverIncome.toLocaleString('en-US')} / мес`;
+    outPartnerTotal.textContent = `$${total.toLocaleString('en-US')} / мес`;
+  }
+
+  inSales?.addEventListener('input', updatePartner);
+  inTeam?.addEventListener('input', updatePartner);
+  inTeamDep?.addEventListener('input', updatePartner);
+</script>

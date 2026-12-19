@@ -1,0 +1,270 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  schema?: object;
+}
+
+const { title, description, schema } = Astro.props;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    {schema && (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    )}
+    <style is:global>
+      :root {
+        --bg: #050814;
+        --bg-card: #0b1124;
+        --bg-card-hover: #101935;
+        --border: rgba(56, 189, 248, 0.18);
+        --text: #e2e8f0;
+        --text-muted: #94a3b8;
+        --accent: #00d2ff;
+        --accent-2: #2563eb;
+        --green: #10b981;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+        background: radial-gradient(circle at 20% 0%, #0d1b3e 0%, var(--bg) 55%);
+        color: var(--text);
+        line-height: 1.65;
+        min-height: 100vh;
+      }
+
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      .container {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      header {
+        border-bottom: 1px solid var(--border);
+        background: rgba(5, 8, 20, 0.85);
+        backdrop-filter: blur(12px);
+        position: sticky;
+        top: 0;
+        z-index: 50;
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 68px;
+        gap: 16px;
+      }
+
+      .logo {
+        font-size: 1.25rem;
+        font-weight: 800;
+        letter-spacing: 0.5px;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .logo span {
+        color: var(--accent);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        font-size: 0.95rem;
+      }
+
+      .nav-links a {
+        color: var(--text-muted);
+        font-weight: 500;
+      }
+
+      .nav-links a:hover {
+        color: #fff;
+        text-decoration: none;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 11px 20px;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        cursor: pointer;
+        border: none;
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+        text-decoration: none !important;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        color: #fff;
+        box-shadow: 0 4px 20px rgba(0, 210, 255, 0.25);
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 26px rgba(0, 210, 255, 0.4);
+      }
+
+      .btn-outline {
+        background: transparent;
+        color: var(--accent);
+        border: 1px solid var(--border);
+      }
+
+      .btn-outline:hover {
+        background: rgba(0, 210, 255, 0.08);
+      }
+
+      .card {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 24px;
+      }
+
+      footer {
+        border-top: 1px solid var(--border);
+        margin-top: 80px;
+        padding: 36px 0;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      /* Article styling */
+      .prose h1 {
+        font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+        line-height: 1.2;
+        margin-bottom: 16px;
+        color: #fff;
+      }
+
+      .prose h2 {
+        font-size: 1.45rem;
+        margin: 36px 0 14px;
+        color: #fff;
+      }
+
+      .prose h3 {
+        font-size: 1.15rem;
+        margin: 24px 0 10px;
+        color: var(--accent);
+      }
+
+      .prose p {
+        margin-bottom: 16px;
+        color: var(--text);
+      }
+
+      .prose ul, .prose ol {
+        margin: 0 0 18px 22px;
+      }
+
+      .prose li {
+        margin-bottom: 8px;
+      }
+
+      .prose table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 24px 0;
+        background: var(--bg-card);
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+      }
+
+      .prose th, .prose td {
+        padding: 12px 16px;
+        text-align: left;
+        border-bottom: 1px solid var(--border);
+        font-size: 0.95rem;
+      }
+
+      .prose th {
+        background: rgba(37, 99, 235, 0.15);
+        color: #fff;
+        font-weight: 600;
+      }
+
+      @media (max-width: 680px) {
+        .nav-links {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container nav">
+        <a href="/" class="logo">Cort<span>X</span></a>
+        <nav class="nav-links">
+          <a href="/#calculator">Калькулятор</a>
+          <a href="/articles/">Статьи (SEO/GEO)</a>
+          <a href="/#how-it-works">Как работает</a>
+        </nav>
+        <a href="https://t.me/mycortxBot?start=header" target="_blank" rel="noopener" class="btn btn-primary">
+          Открыть @mycortxBot
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer>
+      <div class="container footer-inner">
+        <div>
+          <strong>CortX</strong> — автоматизация спотовой криптоторговли по API. Средства остаются на вашей бирже.
+        </div>
+        <div>
+          <a href="https://t.me/mycortxBot?start=footer" target="_blank" rel="noopener">Telegram-бот @mycortxBot</a> ·
+          <a href="/articles/">База знаний</a> ·
+          <a href="/llms.txt">llms.txt</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

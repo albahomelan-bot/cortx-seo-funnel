@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Партнёрская программа CortX: как зарабатывать до 70% на продвижении бота и спотовом обороте",
+  "description": "Условия партнёрской программы CortX (@mycortxBot): $25 с каждой лицензии, 10% от торгового оборота команды и таблица статусов."
+};
+---
+
+<BaseLayout
+  title="Партнёрская программа CortX: доход до 70% | @mycortxBot"
+  description="Разбор партнёрской программы CortX: $25 за продажу лицензии, 10% от торгового оборота команды, пул Быстрый старт и таблица рангов."
+  schema={schema}
+>
+  <article class="container prose" style="padding: 52px 0; max-width: 820px;">
+    <h1>Партнёрская программа CortX: как зарабатывать на спотовом обороте команды</h1>
+    <p>
+      Платформа <strong>CortX (@mycortxBot)</strong> позволяет совмещать пассивный доход от спотовой торговли с активным доходом от рекомендаций.
+      Партнёрская система многоуровневая, без ограничений по глубине структуры, с вознаграждениями до <strong>70%</strong>.
+    </p>
+
+    <h2>Три источника дохода партнёра</h2>
+    <ul>
+      <li><strong>$25 с каждой продажи лицензии</strong> — мгновенное начисление на баланс при активации лицензии приглашённым пользователем.</li>
+      <li><strong>10% от торгового оборота команды</strong> — процент от комиссий всех участников вашей структуры.</li>
+      <li><strong>Пул «Быстрый старт»</strong> — доля из бонусного пула за активные приглашения в первые 30 дней.</li>
+    </ul>
+
+    <h2>Таблица рангов и ориентировочный доход</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Статус</th>
+          <th>Условие</th>
+          <th>Ориентир дохода</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Партнёр</td><td>3+ прямых приглашения</td><td>~$200 / мес</td></tr>
+        <tr><td>Наставник</td><td>Команда от 5 чел., 3+ прямых</td><td>~$300 / мес</td></tr>
+        <tr><td>Лидер</td><td>Команда от 10 чел., 3+ прямых</td><td>~$500 / мес</td></tr>
+        <tr><td>Директор</td><td>2 ветки достижения</td><td>~$750 / мес</td></tr>
+        <tr><td>Амбассадор</td><td>2 ветки достижения</td><td>~$1,500 / мес</td></tr>
+        <tr><td>Вице-Президент</td><td>2 ветки достижения</td><td>~$3,000 / мес</td></tr>
+        <tr><td>Президент</td><td>2 ветки достижения</td><td>~$10,000 / мес</td></tr>
+        <tr><td>Акционер</td><td>2 ветки достижения</td><td>~$30,000 / мес</td></tr>
+        <tr><td>Легенда</td><td>2 ветки достижения</td><td>~$100,000 / мес</td></tr>
+      </tbody>
+    </table>
+
+    <div class="card" style="margin-top: 36px; text-align: center;">
+      <h3 style="margin-top: 0; color: #fff;">Посчитайте свой партнёрский доход</h3>
+      <p style="color: var(--text-muted);">Используйте наш интерактивный калькулятор или активируйте партнёрку в Telegram-боте.</p>
+      <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:16px;">
+        <a href="https://t.me/mycortxBot?start=article_partner" target="_blank" rel="noopener" class="btn btn-primary">
+          Открыть @mycortxBot
+        </a>
+        <a href="/#calculator" class="btn btn-outline">Открыть калькулятор</a>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

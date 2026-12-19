@@ -1,0 +1,209 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Calculator from '../components/Calculator.astro';
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "CortX (@mycortxBot)",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Telegram",
+  "description": "Платформа автоматизации спотовой криптоторговли через API бирж Bybit, OKX, Bitget и Binance. Средства остаются на вашем биржевом аккаунте.",
+  "url": "https://t.me/mycortxBot"
+};
+---
+
+<BaseLayout
+  title="CortX — Автоматическая спотовая криптоторговля по API | @mycortxBot"
+  description="Подключите Bybit, OKX, Bitget или Binance по API без прав на вывод средств. 20+ готовых стратегий спотовой торговли и партнёрская программа до 70%."
+  schema={schema}
+>
+  <section class="hero">
+    <div class="container hero-inner">
+      <span class="pill">Telegram Mini App · Bybit · OKX · Bitget · Binance</span>
+      <h1>Автоматическая спотовая торговля <span>без передачи средств</span></h1>
+      <p class="hero-sub">
+        <strong>CortX</strong> подключается к вашей бирже по API-ключу только с правами на чтение и спотовую торговлю.
+        Деньги всегда остаются на вашем аккаунте, а 20+ готовых стратегий работают 24/7.
+      </p>
+      <div class="hero-actions">
+        <a href="https://t.me/mycortxBot?start=hero" target="_blank" rel="noopener" class="btn btn-primary">
+          Запустить @mycortxBot
+        </a>
+        <a href="#calculator" class="btn btn-outline">
+          Рассчитать доход
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="how-it-works" class="features">
+    <div class="container">
+      <div class="grid-3">
+        <div class="card">
+          <h3>1. Средства на вашей бирже</h3>
+          <p>CortX не имеет доступа к выводу средств. Используются шифрованные API-ключи и опциональная привязка к IP.</p>
+        </div>
+        <div class="card">
+          <h3>2. 20+ готовых стратегий</h3>
+          <p>Консервативный, сбалансированный и активный подходы. Трендовые и сеточные алгоритмы под разные портфели.</p>
+        </div>
+        <div class="card">
+          <h3>3. Партнёрка до 70%</h3>
+          <p>$25 с каждой продажи лицензии, 10% от торгового оборота команды и бонусный пул «Быстрый старт».</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Calculator />
+
+  <section class="articles-preview">
+    <div class="container">
+      <div class="section-head">
+        <h2>База знаний (SEO & GEO)</h2>
+        <a href="/articles/">Все статьи →</a>
+      </div>
+      <div class="grid-2">
+        <a href="/articles/spot-trading-bot-api/" class="card article-card">
+          <span class="tag">Безопасность и API</span>
+          <h3>Автоматическая спотовая торговля через API: как работает CortX и почему деньги остаются на бирже</h3>
+          <p>Разбор механики подключения Bybit, OKX, Bitget и Binance, сравнение с доверительным управлением и ответы на частые вопросы.</p>
+        </a>
+        <a href="/articles/cortx-partner-program/" class="card article-card">
+          <span class="tag">Партнёрская программа</span>
+          <h3>Как зарабатывать на продвижении криптобота CortX: разбор рангов и спотового оборота до 70%</h3>
+          <p>Таблица рангов от Партнёра до Легенды, расчёт дохода с лицензий ($25) и 10% от комиссий команды.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding: 72px 0 40px;
+    text-align: center;
+  }
+
+  .hero-inner {
+    max-width: 780px;
+  }
+
+  .pill {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: rgba(0, 210, 255, 0.08);
+    color: var(--accent);
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 4.5vw, 3.1rem);
+    line-height: 1.15;
+    color: #fff;
+    margin-bottom: 18px;
+  }
+
+  h1 span {
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    margin-bottom: 28px;
+  }
+
+  .hero-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .features {
+    padding: 28px 0 12px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .grid-3 h3 {
+    color: #fff;
+    margin-bottom: 8px;
+    font-size: 1.1rem;
+  }
+
+  .grid-3 p {
+    color: var(--text-muted);
+    font-size: 0.94rem;
+  }
+
+  .articles-preview {
+    padding: 24px 0;
+  }
+
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  .section-head h2 {
+    color: #fff;
+    font-size: 1.5rem;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .article-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    color: inherit;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+
+  .article-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    text-decoration: none;
+  }
+
+  .article-card h3 {
+    color: #fff;
+    font-size: 1.15rem;
+    line-height: 1.35;
+  }
+
+  .article-card p {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+  }
+
+  .tag {
+    font-size: 0.78rem;
+    color: var(--accent);
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 780px) {
+    .grid-3, .grid-2 {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
