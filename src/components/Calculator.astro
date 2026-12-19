@@ -1,15 +1,100 @@
+---
+interface Props {
+  lang?: 'ru' | 'uk' | 'en';
+}
+const { lang = 'ru' } = Astro.props;
+
+const t = {
+  ru: {
+    badge: 'Интерактивный расчёт',
+    title: 'Калькулятор доходности CortX',
+    sub: 'Оцените потенциальный пассивный доход от спотовой торговли и активный доход по партнёрской программе.',
+    tabSpot: 'Спотовый доход',
+    tabPartner: 'Партнёрская программа',
+    depLabel: 'Депозит на бирже (USDT):',
+    stratLabel: 'Торговая стратегия:',
+    stratUA: 'Украинская комьюнити-стратегия (Рекомендуем, ~10% / мес)',
+    stratCons: 'Консервативная (~4% / мес)',
+    stratBal: 'Сбалансированная (~8% / мес)',
+    stratAct: 'Активная (~14% / мес)',
+    horizon: 'Горизонт (месяцев):',
+    outMonthly: 'Ориентировочный доход в месяц',
+    outTotal: 'Итоговый капитал за период',
+    note: 'Средства остаются на вашем аккаунте Bybit, OKX, Bitget или Binance. Расчёт носит ознакомительный характер и зависит от рынка.',
+    ctaSpot: 'Инструкция и доступ в Telegram-канале',
+    salesLabel: 'Личных продаж лицензий в месяц:',
+    teamLabel: 'Участников в вашей команде:',
+    teamDepLabel: 'Средний депозит участника (USDT):',
+    outLic: 'Доход с продаж лицензий ($25 × кол-во)',
+    outTurn: '10% от комиссий торгового оборота команды',
+    outPartTotal: 'Суммарный потенциал',
+    ctaPartner: 'Узнать условия в Telegram-канале',
+  },
+  uk: {
+    badge: 'Інтерактивний розрахунок',
+    title: 'Калькулятор дохідності CortX',
+    sub: 'Оцініть потенційний пасивний дохід від спотової торгівлі та активний дохід за партнерською програмою.',
+    tabSpot: 'Спотовий дохід',
+    tabPartner: 'Партнерська програма',
+    depLabel: 'Депозит на біржі (USDT):',
+    stratLabel: 'Торгова стратегія:',
+    stratUA: 'Українська ком’юніті-стратегія (Рекомендуємо, ~10% / міс)',
+    stratCons: 'Консервативна (~4% / міс)',
+    stratBal: 'Збалансована (~8% / міс)',
+    stratAct: 'Активна (~14% / міс)',
+    horizon: 'Горизонт (місяців):',
+    outMonthly: 'Орієнтовний дохід на місяць',
+    outTotal: 'Підсумковий капітал за період',
+    note: 'Кошти залишаються на вашому акаунті Bybit, OKX, Bitget або Binance. Розрахунок є ознайомчим і залежить від ринку.',
+    ctaSpot: 'Інструкція та доступ у Telegram-каналі',
+    salesLabel: 'Особистих продажів ліцензій на місяць:',
+    teamLabel: 'Учасників у вашій команді:',
+    teamDepLabel: 'Середній депозит учасника (USDT):',
+    outLic: 'Дохід із продажів ліцензій ($25 × к-сть)',
+    outTurn: '10% від комісій торгового обороту команди',
+    outPartTotal: 'Сумарний потенціал',
+    ctaPartner: 'Дізнатися умови в Telegram-каналі',
+  },
+  en: {
+    badge: 'Interactive Estimate',
+    title: 'CortX Yield Calculator',
+    sub: 'Estimate potential passive income from spot trading and active income from the partner program.',
+    tabSpot: 'Spot Income',
+    tabPartner: 'Partner Program',
+    depLabel: 'Exchange Deposit (USDT):',
+    stratLabel: 'Trading Strategy:',
+    stratUA: 'UA Ukraine Community Strategy (Recommended, ~10% / mo)',
+    stratCons: 'Conservative (~4% / mo)',
+    stratBal: 'Balanced (~8% / mo)',
+    stratAct: 'Active (~14% / mo)',
+    horizon: 'Horizon (months):',
+    outMonthly: 'Estimated monthly income',
+    outTotal: 'Projected total capital',
+    note: 'Funds stay on your Bybit, OKX, Bitget, or Binance account. Estimates are illustrative and depend on market conditions.',
+    ctaSpot: 'Get guide & access in Telegram',
+    salesLabel: 'Personal license sales per month:',
+    teamLabel: 'Members in your team:',
+    teamDepLabel: 'Average member deposit (USDT):',
+    outLic: 'License sales income ($25 × count)',
+    outTurn: '10% of team trading fee turnover',
+    outPartTotal: 'Total potential',
+    ctaPartner: 'Learn details in Telegram',
+  },
+}[lang];
+---
+
 <section id="calculator" class="calc-section">
   <div class="container">
     <div class="card calc-card">
       <div class="calc-header">
         <div>
-          <span class="badge">Интерактивный расчёт</span>
-          <h2>Калькулятор доходности CortX</h2>
-          <p class="muted">Оцените потенциальный пассивный доход от спотовой торговли и активный доход по партнёрской программе.</p>
+          <span class="badge">{t.badge}</span>
+          <h2>{t.title}</h2>
+          <p class="muted">{t.sub}</p>
         </div>
         <div class="tabs">
-          <button type="button" class="tab-btn active" data-tab="spot">Спотовый доход</button>
-          <button type="button" class="tab-btn" data-tab="partner">Партнёрская программа</button>
+          <button type="button" class="tab-btn active" data-tab="spot">{t.tabSpot}</button>
+          <button type="button" class="tab-btn" data-tab="partner">{t.tabPartner}</button>
         </div>
       </div>
 
@@ -18,40 +103,40 @@
         <div class="calc-grid">
           <div class="controls">
             <label>
-              <span>Депозит на бирже (USDT): <strong id="val-deposit">$1,000</strong></span>
+              <span>{t.depLabel} <strong id="val-deposit">$1,000</strong></span>
               <input type="range" id="in-deposit" min="100" max="50000" step="100" value="1000" />
             </label>
 
             <label>
-              <span>Торговая стратегия:</span>
+              <span>{t.stratLabel}</span>
               <select id="in-strategy">
-                <option value="10" selected>Украинская комьюнити-стратегия (Рекомендуем, ~10% / мес)</option>
-                <option value="4">Консервативная (~4% / мес)</option>
-                <option value="8">Сбалансированная (~8% / мес)</option>
-                <option value="14">Активная (~14% / мес)</option>
+                <option value="10" selected>{t.stratUA}</option>
+                <option value="4">{t.stratCons}</option>
+                <option value="8">{t.stratBal}</option>
+                <option value="14">{t.stratAct}</option>
               </select>
             </label>
 
             <label>
-              <span>Горизонт (месяцев): <strong id="val-months">6 мес.</strong></span>
+              <span>{t.horizon} <strong id="val-months">6</strong></span>
               <input type="range" id="in-months" min="1" max="24" step="1" value="6" />
             </label>
           </div>
 
           <div class="result-box">
             <div class="res-item">
-              <span class="res-label">Ориентировочный доход в месяц</span>
-              <strong class="res-val green" id="out-monthly">+$80</strong>
+              <span class="res-label">{t.outMonthly}</span>
+              <strong class="res-val green" id="out-monthly">+$100</strong>
             </div>
             <div class="res-item">
-              <span class="res-label">Итоговый капитал за период</span>
-              <strong class="res-val" id="out-total">$1,587</strong>
+              <span class="res-label">{t.outTotal}</span>
+              <strong class="res-val" id="out-total">$1,772</strong>
             </div>
             <div class="res-note">
-              Средства остаются на вашем аккаунте Bybit, OKX, Bitget или Binance. Расчёт носит ознакомительный характер и зависит от рынка.
+              {t.note}
             </div>
             <a href="https://t.me/shlyah_investora" target="_blank" rel="noopener" class="btn btn-primary full-width">
-              Инструкция и доступ в Telegram-канале
+              {t.ctaSpot}
             </a>
           </div>
         </div>
@@ -62,36 +147,36 @@
         <div class="calc-grid">
           <div class="controls">
             <label>
-              <span>Личных продаж лицензий в месяц: <strong id="val-sales">5</strong></span>
+              <span>{t.salesLabel} <strong id="val-sales">5</strong></span>
               <input type="range" id="in-sales" min="0" max="50" step="1" value="5" />
             </label>
 
             <label>
-              <span>Участников в вашей команде: <strong id="val-team">10</strong></span>
+              <span>{t.teamLabel} <strong id="val-team">10</strong></span>
               <input type="range" id="in-team" min="0" max="200" step="1" value="10" />
             </label>
 
             <label>
-              <span>Средний депозит участника (USDT): <strong id="val-team-dep">$1,000</strong></span>
+              <span>{t.teamDepLabel} <strong id="val-team-dep">$1,000</strong></span>
               <input type="range" id="in-team-dep" min="100" max="10000" step="100" value="1000" />
             </label>
           </div>
 
           <div class="result-box">
             <div class="res-item">
-              <span class="res-label">Доход с продаж лицензий ($25 × кол-во)</span>
-              <strong class="res-val" id="out-license">$125 / мес</strong>
+              <span class="res-label">{t.outLic}</span>
+              <strong class="res-val" id="out-license">$125 / mo</strong>
             </div>
             <div class="res-item">
-              <span class="res-label">10% от комиссий торгового оборота команды</span>
-              <strong class="res-val green" id="out-turnover">+$160 / мес</strong>
+              <span class="res-label">{t.outTurn}</span>
+              <strong class="res-val green" id="out-turnover">+$160 / mo</strong>
             </div>
             <div class="res-item">
-              <span class="res-label">Суммарный потенциал</span>
-              <strong class="res-val" id="out-partner-total">$285 / мес</strong>
+              <span class="res-label">{t.outPartTotal}</span>
+              <strong class="res-val" id="out-partner-total">$285 / mo</strong>
             </div>
             <a href="https://t.me/shlyah_investora" target="_blank" rel="noopener" class="btn btn-primary full-width">
-              Узнать условия в Telegram-канале
+              {t.ctaPartner}
             </a>
           </div>
         </div>

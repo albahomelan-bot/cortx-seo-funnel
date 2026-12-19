@@ -3,14 +3,22 @@ interface Props {
   title: string;
   description: string;
   schema?: object;
+  lang?: 'ru' | 'uk' | 'en';
 }
 
-const { title, description, schema } = Astro.props;
+const { title, description, schema, lang = 'ru' } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+
+const prefix = lang === 'ru' ? '' : `/${lang}`;
+const navText = {
+  ru: { calc: 'Калькулятор', articles: 'Статьи', how: 'Как работает', cta: 'Telegram-канал', footerDesc: 'автоматизация спотовой криптоторговли по API. Средства остаются на вашей бирже.', risk: 'Спотовая торговля сопряжена с рыночными рисками; доходность зависит от ситуации на рынке и не гарантируется.' },
+  uk: { calc: 'Калькулятор', articles: 'Статті', how: 'Як працює', cta: 'Telegram-канал', footerDesc: 'автоматизація спотової криптоторгівлі по API. Кошти залишаються на вашій біржі.', risk: 'Спотова торгівля пов’язана з ринковими ризиками; дохідність залежить від ситуації на ринку і не гарантується.' },
+  en: { calc: 'Calculator', articles: 'Articles', how: 'How it works', cta: 'Telegram Channel', footerDesc: 'automated spot crypto trading via API. Your funds stay on your exchange.', risk: 'Spot trading involves market risks; returns depend on market conditions and are not guaranteed.' },
+}[lang];
 ---
 
 <!doctype html>
-<html lang="ru">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -239,6 +247,29 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
         font-weight: 600;
       }
 
+      .lang-switch {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 3px 6px;
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+
+      .lang-switch a {
+        padding: 3px 7px;
+        border-radius: 999px;
+        color: var(--text-muted);
+        text-decoration: none !important;
+      }
+
+      .lang-switch a.active {
+        background: #0f172a;
+        color: #ffffff;
+      }
+
       @media (max-width: 680px) {
         .nav-links {
           display: none;
@@ -249,18 +280,25 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
   <body>
     <header>
       <div class="container nav">
-        <a href="/" class="logo">
+        <a href={`${prefix}/`} class="logo">
           <img src="/cortx-newyear-logo.jpg" alt="CortX Logo" />
           <span>CortX</span>
         </a>
         <nav class="nav-links">
-          <a href="/#calculator">Калькулятор</a>
-          <a href="/articles/">Статьи</a>
-          <a href="/#how-it-works">Как работает</a>
+          <a href={`${prefix}/#calculator`}>{navText.calc}</a>
+          <a href={`${prefix}/articles/`}>{navText.articles}</a>
+          <a href={`${prefix}/#how-it-works`}>{navText.how}</a>
         </nav>
-        <a href="https://t.me/shlyah_investora" target="_blank" rel="noopener" class="btn btn-primary">
-          Telegram-канал
-        </a>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <div class="lang-switch" aria-label="Language">
+            <a href="/uk/" class={lang === 'uk' ? 'active' : ''}>UA</a>
+            <a href="/" class={lang === 'ru' ? 'active' : ''}>RU</a>
+            <a href="/en/" class={lang === 'en' ? 'active' : ''}>EN</a>
+          </div>
+          <a href="https://t.me/shlyah_investora" target="_blank" rel="noopener" class="btn btn-primary">
+            {navText.cta}
+          </a>
+        </div>
       </div>
     </header>
 
@@ -271,12 +309,12 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <footer>
       <div class="container footer-inner">
         <div>
-          <strong>CortX</strong> — автоматизация спотовой криптоторговли по API. Средства остаются на вашей бирже.<br />
-          <span style="font-size:0.8rem; opacity:0.85;">Спотовая торговля сопряжена с рыночными рисками; доходность зависит от ситуации на рынке и не гарантируется.</span>
+          <strong>CortX</strong> — {navText.footerDesc}<br />
+          <span style="font-size:0.8rem; opacity:0.85;">{navText.risk}</span>
         </div>
         <div>
-          <a href="https://t.me/shlyah_investora" target="_blank" rel="noopener">Telegram-канал @shlyah_investora</a> ·
-          <a href="/articles/">Статьи</a>
+          <a href="https://t.me/shlyah_investora" target="_blank" rel="noopener">Telegram @shlyah_investora</a> ·
+          <a href={`${prefix}/articles/`}>{navText.articles}</a>
         </div>
       </div>
     </footer>
