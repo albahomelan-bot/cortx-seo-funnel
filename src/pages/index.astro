@@ -37,7 +37,11 @@ const schema = {
         </div>
       </div>
       <div class="hero-media">
-        <img src="/hero-editorial.jpg" alt="Рабочее место инвестора CortX" />
+        <img src="/hero-editorial.jpg" alt="Рабочее место инвестора CortX" class="hero-bg-img" />
+        <div class="phone-mockup">
+          <div class="phone-notch"></div>
+          <img src="/cortx-calendar-oct2026.png" alt="Реальный торговый календарь CortX: +$470.31" />
+        </div>
       </div>
     </div>
   </section>
@@ -177,6 +181,8 @@ const schema = {
 
   h1 span {
     color: var(--accent);
+    border-bottom: 4px solid var(--accent);
+    padding-bottom: 2px;
   }
 
   .hero-sub {
@@ -191,13 +197,43 @@ const schema = {
     gap: 12px;
   }
 
-  .hero-media img {
+  .hero-media {
+    position: relative;
+  }
+
+  .hero-media .hero-bg-img {
     width: 100%;
     height: auto;
     border-radius: 20px;
     box-shadow: 0 20px 45px rgba(15, 23, 42, 0.12);
     display: block;
     object-fit: cover;
+  }
+
+  .phone-mockup {
+    position: absolute;
+    right: -14px;
+    bottom: -18px;
+    width: 210px;
+    background: #0f172a;
+    border-radius: 26px;
+    padding: 8px;
+    box-shadow: 0 24px 50px rgba(15, 23, 42, 0.35);
+    border: 2px solid #334155;
+  }
+
+  .phone-notch {
+    width: 56px;
+    height: 6px;
+    background: #334155;
+    border-radius: 999px;
+    margin: 2px auto 6px;
+  }
+
+  .phone-mockup img {
+    width: 100%;
+    border-radius: 18px;
+    display: block;
   }
 
   .exchanges-bar {
