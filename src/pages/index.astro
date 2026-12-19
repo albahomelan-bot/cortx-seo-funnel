@@ -98,6 +98,27 @@ const schema = {
 
   <Calculator />
 
+  <section class="proof-section">
+    <div class="container proof-grid">
+      <div class="proof-image">
+        <img src="/cortx-calendar-oct2026.png" alt="Реальный торговый календарь CortX за октябрь 2026: +$470.31" />
+      </div>
+      <div class="proof-text">
+        <span class="pill">Реальная статистика · Октябрь 2026</span>
+        <h2>Торговый календарь на стратегии UA Ukraine Community</h2>
+        <p>
+          На скриншоте — реальный результат работы спотового алгоритма за октябрь 2026 года: <strong>+$470.31</strong> при ежедневной фиксации прибыли.
+        </p>
+        <p>
+          Все сделки проходили на собственном аккаунте Bybit по API-ключу без прав на вывод средств и без использования кредитного плеча.
+        </p>
+        <a href="https://t.me/shlyah_investora" target="_blank" rel="noopener" class="btn btn-primary">
+          Смотреть разборы в @shlyah_investora
+        </a>
+      </div>
+    </div>
+  </section>
+
   <section class="articles-preview">
     <div class="container">
       <div class="section-head">
@@ -221,6 +242,43 @@ const schema = {
     margin-bottom: 6px;
   }
 
+  .proof-section {
+    padding: 36px 0;
+    background: var(--bg-soft);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    margin: 24px 0;
+  }
+
+  .proof-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .proof-image img {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    display: block;
+    border-radius: 18px;
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.16);
+    border: 1px solid var(--border);
+  }
+
+  .proof-text h2 {
+    font-size: 1.65rem;
+    color: #0f172a;
+    margin-bottom: 14px;
+    line-height: 1.25;
+  }
+
+  .proof-text p {
+    color: var(--text-muted);
+    margin-bottom: 14px;
+  }
+
   .features {
     padding: 40px 0 12px;
   }
@@ -298,7 +356,7 @@ const schema = {
   }
 
   @media (max-width: 820px) {
-    .hero-grid, .grid-3, .grid-2 {
+    .hero-grid, .grid-3, .grid-2, .proof-grid {
       grid-template-columns: 1fr;
     }
   }
