@@ -7,30 +7,30 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   description="Подробные разборы автоматической спотовой торговли через API, стратегии UA Ukraine Community на Bybit и партнёрской программы CortX."
 >
   <section class="container" style="padding: 56px 0;">
-    <h1 style="color:#fff; font-size:2.2rem; margin-bottom:12px;">Полезные разборы и статьи</h1>
+    <h1 style="color:#0f172a; font-size:2.2rem; margin-bottom:12px;">Полезные разборы и статьи</h1>
     <p style="color:var(--text-muted); margin-bottom:32px; max-width:680px;">
       Практические руководства с цифрами, таблицами и ответами на частые вопросы.
     </p>
 
     <div style="display:grid; gap:20px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
-      <a href="/articles/ua-ukraine-community-bybit/" class="card" style="display:block; color:inherit;">
+      <a href="/articles/ua-ukraine-community-bybit/" class="card article-card-link">
         <span style="font-size:0.78rem; color:var(--accent); font-weight:700; text-transform:uppercase;">Основная стратегия</span>
-        <h2 style="color:#fff; font-size:1.25rem; margin:8px 0;">UA Ukraine Community на Bybit: как работает и почему мы её рекомендуем</h2>
+        <h2 style="color:#0f172a; font-size:1.25rem; margin:8px 0;">UA Ukraine Community на Bybit: как работает и почему мы её рекомендуем</h2>
         <p style="color:var(--text-muted); font-size:0.94rem;">
           Разбор нашей основной активной стратегии в CortX на спотовом рынке Bybit и инструкция по подключению.
         </p>
       </a>
-      <a href="/articles/spot-trading-bot-api/" class="card" style="display:block; color:inherit;">
+      <a href="/articles/spot-trading-bot-api/" class="card article-card-link">
         <span style="font-size:0.78rem; color:var(--accent); font-weight:700; text-transform:uppercase;">Безопасность и API</span>
-        <h2 style="color:#fff; font-size:1.25rem; margin:8px 0;">Автоматическая спотовая торговля через API: как работает CortX</h2>
+        <h2 style="color:#0f172a; font-size:1.25rem; margin:8px 0;">Автоматическая спотовая торговля через API: как работает CortX</h2>
         <p style="color:var(--text-muted); font-size:0.94rem;">
           Пошаговая логика подключения Bybit, OKX, Bitget и Binance, сравнение стратегий и защита капитала.
         </p>
       </a>
 
-      <a href="/articles/cortx-partner-program/" class="card" style="display:block; color:inherit;">
+      <a href="/articles/cortx-partner-program/" class="card article-card-link">
         <span style="font-size:0.78rem; color:var(--accent); font-weight:700; text-transform:uppercase;">Партнёрская программа</span>
-        <h2 style="color:#fff; font-size:1.25rem; margin:8px 0;">Партнёрская программа CortX: доход до 70% с оборота команды</h2>
+        <h2 style="color:#0f172a; font-size:1.25rem; margin:8px 0;">Партнёрская программа CortX: доход до 70% с оборота команды</h2>
         <p style="color:var(--text-muted); font-size:0.94rem;">
           Условия начисления $25 за лицензию, 10% от комиссий команды и таблица всех партнёрских статусов.
         </p>
@@ -38,3 +38,19 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .article-card-link {
+    display: block;
+    color: inherit;
+    text-decoration: none !important;
+    transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .article-card-link:hover {
+    text-decoration: none !important;
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+  }
+</style>
